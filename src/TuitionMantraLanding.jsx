@@ -14,13 +14,20 @@ import {
   ChevronRight,
   Star,
   Check,
+  Shield,
+  FileText,
+  RefreshCw,
+  Instagram,
+  MessageCircle,
 } from "lucide-react";
 import logo from "/TMLogo.jpg";
 import ContactFormWithOtpWaMe from "./ContactFormWithOtp";
+
 const TuitionMantraLanding = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState("all");
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const [activePolicyTab, setActivePolicyTab] = useState("refund");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -31,13 +38,14 @@ const TuitionMantraLanding = () => {
   });
   const [formStatus, setFormStatus] = useState("");
 
+  // Courses updated to INR (₹) and Per Hour (/ hr)
   const courses = [
     {
       id: 1,
       grade: "Grades 1-5",
       title: "Foundation Learning",
       subjects: ["Mathematics", "English", "Science"],
-      price: "$70-120/mo",
+      price: "₹499 - ₹799 / hr",
       curriculum: ["British", "CBSE", "American"],
     },
     {
@@ -45,7 +53,7 @@ const TuitionMantraLanding = () => {
       grade: "Grades 6-8",
       title: "Concept Building",
       subjects: ["Mathematics", "Physics", "Chemistry", "Biology", "English"],
-      price: "$100-180/mo",
+      price: "₹699 - ₹999 / hr",
       curriculum: ["Cambridge", "IGCSE", "IB"],
     },
     {
@@ -60,7 +68,7 @@ const TuitionMantraLanding = () => {
         "English",
         "Business",
       ],
-      price: "$150-250/mo",
+      price: "₹899 - ₹1,399 / hr",
       curriculum: ["IGCSE", "CBSE", "Cambridge"],
     },
     {
@@ -75,7 +83,7 @@ const TuitionMantraLanding = () => {
         "Economics",
         "Computer Science",
       ],
-      price: "$150-300/mo",
+      price: "₹1,199 - ₹1,999 / hr",
       curriculum: ["IB", "A-Level", "AP"],
     },
     {
@@ -83,7 +91,7 @@ const TuitionMantraLanding = () => {
       grade: "All Grades",
       title: "Language Learning",
       subjects: ["Arabic", "French", "German"],
-      price: "$80-150/mo",
+      price: "₹599 - ₹999 / hr",
       curriculum: ["All Curriculums"],
     },
     {
@@ -91,7 +99,7 @@ const TuitionMantraLanding = () => {
       grade: "Grades 9-12",
       title: "Computer Science",
       subjects: ["Programming", "Web Development", "CS Fundamentals"],
-      price: "$120-200/mo",
+      price: "₹899 - ₹1,499 / hr",
       curriculum: ["Cambridge", "IB", "CBSE"],
     },
   ];
@@ -129,7 +137,7 @@ const TuitionMantraLanding = () => {
     "Qatar",
     "Kuwait",
     "Bahrain",
-    "Oman",
+    "Oman","UK"
   ];
   const curriculums = ["British", "Cambridge/IGCSE", "IB", "American", "CBSE"];
 
@@ -192,13 +200,12 @@ const TuitionMantraLanding = () => {
     );
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-10 to-white">
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
       {/* Navigation */}
       <nav className="bg-white shadow-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              {/* <BookOpen className="h-8 w-8 text-blue-600" /> */}
               <img src={logo} alt="logo" className="h-16 w-20 " />
               <span className="ml-2 text-xl font-bold text-gray-900">
                 Tuition Mantra
@@ -224,6 +231,18 @@ const TuitionMantraLanding = () => {
               >
                 Courses
               </a>
+              <Link
+                to="/digital-marketing"
+                className="text-gray-700 hover:text-blue-600 transition"
+              >
+                Digital Marketing
+              </Link>
+              <a
+                href="#policies"
+                className="text-gray-700 hover:text-blue-600 transition"
+              >
+                Policies
+              </a>
               <a
                 href="#testimonials"
                 className="text-gray-700 hover:text-blue-600 transition"
@@ -236,9 +255,6 @@ const TuitionMantraLanding = () => {
               >
                 Contact
               </a>
-              <Link to="/digital-marketing" className="text-gray-700 hover:text-blue-600 transition">
-                Digital Marketing
-              </Link>
             </div>
 
             <button
@@ -279,9 +295,20 @@ const TuitionMantraLanding = () => {
               >
                 Courses
               </a>
-              <Link to="/digital-marketing" className="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded" onClick={() => setMobileMenuOpen(false)}>
+              <Link
+                to="/digital-marketing"
+                className="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded"
+                onClick={() => setMobileMenuOpen(false)}
+              >
                 Digital Marketing
               </Link>
+              <a
+                href="#policies"
+                className="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Policies
+              </a>
               <a
                 href="#testimonials"
                 className="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded"
@@ -426,12 +453,15 @@ const TuitionMantraLanding = () => {
         </div>
       </section>
 
-      {/* Courses Section */}
+      {/* Courses Section (Updated with INR & Per Hour Rates) */}
       <section id="courses" className="py-16 md:py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">
-            Our Courses
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900">
+            Our Tuition Courses & Hourly Pricing
           </h2>
+          <p className="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+            Transparent INR hourly fee structure designed for high-impact 1-on-1 and small group live online learning.
+          </p>
 
           <div className="flex flex-wrap justify-center gap-3 mb-12">
             <button
@@ -511,14 +541,14 @@ const TuitionMantraLanding = () => {
                     </p>
                   </div>
                   <div className="flex justify-between items-center pt-4 border-t">
-                    <span className="text-2xl font-bold text-blue-600">
+                    <span className="text-xl font-bold text-blue-600">
                       {course.price}
                     </span>
                     <a
                       href="#contact"
-                      className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition font-semibold"
+                      className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition font-semibold text-sm"
                     >
-                      Enroll
+                      Book Demo
                     </a>
                   </div>
                 </div>
@@ -593,8 +623,251 @@ const TuitionMantraLanding = () => {
         </div>
       </section>
 
+      {/* NEW: Policies & Terms Section */}
+      <section id="policies" className="py-16 md:py-24 bg-gray-50 border-t border-gray-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
+              Transparency & Trust
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">
+              Tuition Mantra Policies & Guidelines
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Please review our class terms, refund, compensation, and privacy policies before booking your demo.
+            </p>
+          </div>
+
+          {/* Policy Navigation Tabs */}
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
+            <button
+              onClick={() => setActivePolicyTab("refund")}
+              className={`flex items-center px-5 py-2.5 rounded-lg font-semibold text-sm transition ${
+                activePolicyTab === "refund"
+                  ? "bg-blue-600 text-white shadow"
+                  : "bg-white text-gray-700 hover:bg-blue-50 border border-gray-200"
+              }`}
+            >
+              <RefreshCw className="w-4 h-4 mr-2" /> Refund & Compensation Policy
+            </button>
+            <button
+              onClick={() => setActivePolicyTab("terms")}
+              className={`flex items-center px-5 py-2.5 rounded-lg font-semibold text-sm transition ${
+                activePolicyTab === "terms"
+                  ? "bg-blue-600 text-white shadow"
+                  : "bg-white text-gray-700 hover:bg-blue-50 border border-gray-200"
+              }`}
+            >
+              <FileText className="w-4 h-4 mr-2" /> Terms & Online Class Policy
+            </button>
+            <button
+              onClick={() => setActivePolicyTab("privacy")}
+              className={`flex items-center px-5 py-2.5 rounded-lg font-semibold text-sm transition ${
+                activePolicyTab === "privacy"
+                  ? "bg-blue-600 text-white shadow"
+                  : "bg-white text-gray-700 hover:bg-blue-50 border border-gray-200"
+              }`}
+            >
+              <Shield className="w-4 h-4 mr-2" /> Privacy Policy
+            </button>
+          </div>
+
+          {/* Policy Content Cards */}
+          <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 md:p-10">
+            {/* Tab 1: Refund & Compensation */}
+            {activePolicyTab === "refund" && (
+              <div className="space-y-6">
+                <div className="border-b pb-4">
+                  <h3 className="text-2xl font-bold text-gray-900">
+                    REFUND & COMPENSATION POLICY
+                  </h3>
+                  <p className="text-sm text-gray-500 mt-1">
+                    Clear guidelines regarding class adjustments and payment commitments.
+                  </p>
+                </div>
+
+                <div className="grid gap-4 text-gray-700 leading-relaxed text-sm md:text-base">
+                  <div className="p-4 bg-red-50/60 rounded-lg border-l-4 border-red-500">
+                    <p className="font-semibold text-gray-900 mb-1">1. Non-Refundable Fees</p>
+                    <p>All fees paid to Tuition Mantra are strictly non-refundable once payment has been made and the student’s classes, teacher, and schedule have been allocated.</p>
+                  </div>
+
+                  <div className="p-4 bg-green-50/60 rounded-lg border-l-4 border-green-500">
+                    <p className="font-semibold text-gray-900 mb-1">2. Compensation / Make-Up Class (1-Class-Per-Week Rule)</p>
+                    <p>Students are eligible for a maximum of <strong>ONE compensation (make-up) class per week</strong> for an approved missed class, subject to teacher and schedule availability.</p>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                    <p className="font-semibold text-gray-900 mb-1">3. No Carry Forward</p>
+                    <p>Unused compensation classes cannot be accumulated or carried forward to future weeks or converted into a cash refund.</p>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                    <p className="font-semibold text-gray-900 mb-1">4. Missed Classes</p>
+                    <p>Classes missed by the student due to personal reasons, travel, holidays, school activities, or other commitments are not refundable. Where applicable, the student may use the one compensation class allowed per week.</p>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                    <p className="font-semibold text-gray-900 mb-1">5. Advance Notice</p>
+                    <p>A compensation class should be requested in advance whenever possible. Requests made without reasonable prior notice may not be eligible for compensation.</p>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                    <p className="font-semibold text-gray-900 mb-1">6. Teacher / Institute Cancellation</p>
+                    <p>If a class is cancelled due to Tuition Mantra or the assigned teacher, Tuition Mantra will arrange a replacement/compensation class. Such a class will be arranged separately and will not be treated as a cash refund.</p>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                    <p className="font-semibold text-gray-900 mb-1">7. Teacher Change</p>
+                    <p>Parents may request a teacher change where reasonably required. A change of teacher does not create an automatic right to a refund.</p>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                    <p className="font-semibold text-gray-900 mb-1">8. Cancellation After Enrollment</p>
+                    <p>Once enrollment and payment are confirmed, cancellation by the parent/student does not make the paid fee refundable.</p>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                    <p className="font-semibold text-gray-900 mb-1">9. Exceptional Cases</p>
+                    <p>Any exceptional refund or compensation request will be reviewed by Tuition Mantra management on a case-by-case basis.</p>
+                  </div>
+
+                  <div className="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-600">
+                    <p className="font-semibold text-gray-900 mb-1">10. Acceptance</p>
+                    <p>Payment of fees and confirmation of enrollment constitutes acceptance of this Refund & Compensation Policy. Tuition Mantra reserves the right to modify this policy when required.</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Tab 2: Terms & Conditions (Online Class Policy) */}
+            {activePolicyTab === "terms" && (
+              <div className="space-y-6">
+                <div className="border-b pb-4">
+                  <h3 className="text-2xl font-bold text-gray-900">
+                    POLICY FOR ONLINE CLASSES (TERMS & CONDITIONS)
+                  </h3>
+                  <p className="text-sm text-gray-500 mt-1">
+                    To ensure clarity and mutual understanding for all parents and tutors.
+                  </p>
+                </div>
+
+                <div className="space-y-4 text-gray-700 text-sm md:text-base leading-relaxed">
+                  <div className="flex gap-3 items-start p-3 bg-gray-50 rounded-lg">
+                    <span className="font-bold text-blue-600">1.</span>
+                    <div>
+                      <strong className="text-gray-900">Fee Structure:</strong> Our fees are non-negotiable after the demo. Any discussions regarding fees should not be concluded during or after the demo session. No changes will be entertained thereafter.
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 items-start p-3 bg-gray-50 rounded-lg">
+                    <span className="font-bold text-blue-600">2.</span>
+                    <div>
+                      <strong className="text-gray-900">Advance Payment:</strong> Fees are payable in advance, due at the beginning of each month, immediately after the demo class. In the event of any issues from the tutor's side, we will replace the tutor.
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 items-start p-3 bg-gray-50 rounded-lg">
+                    <span className="font-bold text-blue-600">3.</span>
+                    <div>
+                      <strong className="text-gray-900">Class Scheduling:</strong> Online classes will commence immediately after the demo session. If you wish to start at a later date, please note that this may not be feasible due to the tutor's schedule. We cannot guarantee the availability of the same tutor after a demo if you decide to start classes 1-2 months later.
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 items-start p-3 bg-gray-50 rounded-lg">
+                    <span className="font-bold text-blue-600">4.</span>
+                    <div>
+                      <strong className="text-gray-900">Payment Commitment:</strong> If you are not prepared to pay the fee at the beginning of the month, we kindly request that you refrain from taking the demo. This ensures that neither your time nor ours is wasted.
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 items-start p-3 bg-gray-50 rounded-lg">
+                    <span className="font-bold text-blue-600">5.</span>
+                    <div>
+                      <strong className="text-gray-900">Self-Attempt Disclaimer:</strong> If you try to manage things directly on your own with the tutor, we will not take responsibility for any issues that may arise in the future.
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 items-start p-3 bg-gray-50 rounded-lg">
+                    <span className="font-bold text-blue-600">6.</span>
+                    <div>
+                      <strong className="text-gray-900">Tutor Misconduct:</strong> If a tutor takes payment directly from you and fails to provide classes or materials, we will not be responsible, as we employ tutors on a salary basis for online classes. You are required to pay our bureau every month.
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 items-start p-3 bg-gray-50 rounded-lg">
+                    <span className="font-bold text-blue-600">7.</span>
+                    <div>
+                      <strong className="text-gray-900">Discussion with Tutor:</strong> You are only allowed to discuss education-related matters with the tutor, and no fee discussion is allowed with the tutor.
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t flex flex-wrap gap-4 items-center justify-between text-sm text-gray-600">
+                  <p>Standard practice policy among tuition bureaus across India and GCC.</p>
+                  <div className="flex gap-4 items-center">
+                    <a
+                      href="https://www.instagram.com/tuition_mantra?igsh=N3k2ZHFoNjlnODNr"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-pink-600 flex items-center hover:underline font-semibold"
+                    >
+                      <Instagram className="w-4 h-4 mr-1" /> Instagram
+                    </a>
+                    <a
+                      href="https://whatsapp.com/channel/0029VbAoCG4HLHQYlQHbkE1F"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-green-600 flex items-center hover:underline font-semibold"
+                    >
+                      <MessageCircle className="w-4 h-4 mr-1" /> WhatsApp Channel
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Tab 3: Privacy Policy */}
+            {activePolicyTab === "privacy" && (
+              <div className="space-y-6">
+                <div className="border-b pb-4">
+                  <h3 className="text-2xl font-bold text-gray-900">
+                    PRIVACY POLICY
+                  </h3>
+                  <p className="text-sm text-gray-500 mt-1">
+                    How Tuition Mantra protects and handles your personal information.
+                  </p>
+                </div>
+
+                <div className="space-y-4 text-gray-700 text-sm md:text-base leading-relaxed">
+                  <div className="p-4 bg-gray-50 rounded-lg">
+                    <h4 className="font-semibold text-gray-900 mb-1">1. Information We Collect</h4>
+                    <p>We collect essential student and parent details (name, contact number, grade, curriculum, and email) solely to coordinate demo sessions, track academic progress, and manage tuition schedules.</p>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 rounded-lg">
+                    <h4 className="font-semibold text-gray-900 mb-1">2. Confidentiality & Third-Party Sharing</h4>
+                    <p>Tuition Mantra adheres to strict confidentiality standards. We never sell, rent, or distribute personal phone numbers or records to third-party telemarketers or external entities.</p>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 rounded-lg">
+                    <h4 className="font-semibold text-gray-900 mb-1">3. Safe Transactions</h4>
+                    <p>All fee payments are handled through authorized, secure banking channels. Financial information is strictly protected and never stored on public-facing servers.</p>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 rounded-lg">
+                    <h4 className="font-semibold text-gray-900 mb-1">4. Contact for Privacy Inquiries</h4>
+                    <p>For any privacy or data modification inquiries, you may directly contact our support team at tuitionmantra10@gmail.com or call +91 95994 52301.</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* Contact Section */}
-      <section id="contact" className="py-16 md:py-24 bg-gray-50">
+      <section id="contact" className="py-16 md:py-24 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">
             Get in Touch
@@ -604,7 +877,7 @@ const TuitionMantraLanding = () => {
             <div>
               <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
 
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <a
                   href="https://wa.me/919599452301"
                   target="_blank"
@@ -614,9 +887,22 @@ const TuitionMantraLanding = () => {
                   <Phone className="h-6 w-6 text-green-600 mr-4 mt-1 flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-gray-900">
-                      WhatsApp (Fast Response)
+                      Primary Contact / WhatsApp
                     </p>
-                    <p className="text-gray-700">+91 9599452301</p>
+                    <p className="text-gray-700">+91 95994 52301</p>
+                  </div>
+                </a>
+
+                <a
+                  href="tel:9289176147"
+                  className="flex items-start p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition"
+                >
+                  <Phone className="h-6 w-6 text-blue-600 mr-4 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-gray-900">
+                      Secondary Support Line
+                    </p>
+                    <p className="text-gray-700">+91 92891 76147</p>
                   </div>
                 </a>
 
@@ -626,9 +912,29 @@ const TuitionMantraLanding = () => {
                 >
                   <Mail className="h-6 w-6 text-blue-600 mr-4 mt-1 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-gray-900">Email</p>
+                    <p className="font-semibold text-gray-900">Official Email</p>
                     <p className="text-gray-700">tuitionmantra10@gmail.com</p>
                   </div>
+                </a>
+              </div>
+
+              {/* Official Social Links */}
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="https://www.instagram.com/tuition_mantra?igsh=N3k2ZHFoNjlnODNr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-4 py-2 bg-pink-50 text-pink-700 rounded-lg font-medium text-sm hover:bg-pink-100 transition"
+                >
+                  <Instagram className="w-4 h-4 mr-2" /> Follow on Instagram
+                </a>
+                <a
+                  href="https://whatsapp.com/channel/0029VbAoCG4HLHQYlQHbkE1F"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-4 py-2 bg-green-50 text-green-700 rounded-lg font-medium text-sm hover:bg-green-100 transition"
+                >
+                  <MessageCircle className="w-4 h-4 mr-2" /> Join WhatsApp Channel
                 </a>
               </div>
 
@@ -658,7 +964,7 @@ const TuitionMantraLanding = () => {
             </div>
 
             <div>
-              <div className="bg-white p-6 md:p-8 rounded-lg shadow-lg">
+              <div className="bg-white p-6 md:p-8 rounded-lg shadow-lg border border-gray-100">
                 <div className="mb-4">
                   <label
                     htmlFor="name"
@@ -792,7 +1098,6 @@ const TuitionMantraLanding = () => {
                   </p>
                 )}
               </div>
-              {/* <ContactFormWithOtpWaMe/> */}
             </div>
           </div>
         </div>
@@ -804,15 +1109,33 @@ const TuitionMantraLanding = () => {
           <div className="grid md:grid-cols-3 gap-8 mb-8">
             <div>
               <div className="flex items-center mb-4">
-                {/* <BookOpen className="h-8 w-8 text-blue-400" /> */}
                 <img src={logo} alt="logo" className="h-16 w-20 rounded-lg " />
-
                 <span className="ml-2 text-xl font-bold">Tuition Mantra</span>
               </div>
-              <p className="text-gray-400">
+              <p className="text-gray-400 mb-4">
                 Premium online tuition trusted by Gulf families for academic
                 excellence.
               </p>
+              <div className="flex gap-4 text-gray-400">
+                <a
+                  href="https://www.instagram.com/tuition_mantra?igsh=N3k2ZHFoNjlnODNr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition"
+                  aria-label="Instagram"
+                >
+                  <Instagram className="w-5 h-5" />
+                </a>
+                <a
+                  href="https://whatsapp.com/channel/0029VbAoCG4HLHQYlQHbkE1F"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition"
+                  aria-label="WhatsApp Channel"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                </a>
+              </div>
             </div>
 
             <div>
@@ -834,11 +1157,20 @@ const TuitionMantraLanding = () => {
                   href="#courses"
                   className="block text-gray-400 hover:text-white transition"
                 >
-                  Courses
+                  Courses & Pricing
                 </a>
-                <Link to="/digital-marketing" className="block text-gray-400 hover:text-white transition">
+                <Link
+                  to="/digital-marketing"
+                  className="block text-gray-400 hover:text-white transition"
+                >
                   Digital Marketing
                 </Link>
+                <a
+                  href="#policies"
+                  className="block text-gray-400 hover:text-white transition"
+                >
+                  Refund & Policies
+                </a>
                 <a
                   href="#contact"
                   className="block text-gray-400 hover:text-white transition"
@@ -858,7 +1190,7 @@ const TuitionMantraLanding = () => {
             </div>
           </div>
 
-          <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
+          <div className="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
             <p>&copy; 2025 Tuition Mantra. All rights reserved.</p>
           </div>
         </div>
