@@ -20,7 +20,7 @@ import {
   Instagram,
   MessageCircle,
 } from "lucide-react";
-import logo from "/TMLogo.png";
+import logo from "/TMLogo.PNG";
 import ContactFormWithOtpWaMe from "./ContactFormWithOtp";
 
 const TuitionMantraLanding = () => {
