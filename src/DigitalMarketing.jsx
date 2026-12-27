@@ -197,10 +197,10 @@ const DigitalMarketing = () => {
       {/* Navigation (Matches Home Header) */}
       <nav className="bg-white shadow-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex justify-between items-center h-24">
             <div className="flex items-center">
               <Link to="/" className="flex items-center">
-                <img src={logo} alt="logo" className="h-16 w-20 " />
+                <img src={logo} alt="logo" className="h-20 w-auto object-contain" />
                 <span className="ml-2 text-xl font-bold text-gray-900">
                   Tuition Mantra
                 </span>
@@ -512,7 +512,7 @@ const DigitalMarketing = () => {
           <div className="grid md:grid-cols-3 gap-8 mb-8">
             <div>
               <div className="flex items-center mb-4">
-                <img src={logo} alt="logo" className="h-16 w-20 rounded-lg " />
+                <img src={logo} alt="logo" className="h-20 w-auto object-contain rounded-lg " />
                 <span className="ml-2 text-xl font-bold">Tuition Mantra</span>
               </div>
               <p className="text-gray-400">
