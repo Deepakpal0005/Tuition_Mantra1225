@@ -18,7 +18,7 @@ import {
   HelpCircle,
   ChevronDown,
 } from "lucide-react";
-import logo from "/TMLogo.png";
+import logo from "/TMLogo.PNG";
 
 const DigitalMarketing = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
